@@ -307,7 +307,7 @@ impl<G: TraceGenome> EvolutionPosterior<G> {
                 total_w += p.weight;
             }
         }
-        (total_w > 0.0).then(|| mean / total_w)
+        (total_w > 0.0).then_some(mean / total_w)
     }
 
     /// Self-normalised weighted posterior variance of the real coordinate at
@@ -324,7 +324,7 @@ impl<G: TraceGenome> EvolutionPosterior<G> {
                 total_w += p.weight;
             }
         }
-        (total_w > 0.0).then(|| var / total_w)
+        (total_w > 0.0).then_some(var / total_w)
     }
 
     /// The decoded genome with the highest fitness, and that fitness —
