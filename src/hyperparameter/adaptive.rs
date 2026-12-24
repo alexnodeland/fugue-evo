@@ -193,9 +193,7 @@ impl AdaptiveOperatorSelection {
         let sum: f64 = self.weights.iter().sum();
         if sum <= 0.0 {
             // Reset to uniform if weights collapsed
-            for w in &mut self.weights {
-                *w = 1.0 / self.num_operators as f64;
-            }
+            self.weights.fill(1.0 / self.num_operators as f64);
             return;
         }
 
@@ -242,9 +240,7 @@ impl AdaptiveOperatorSelection {
 
     /// Reset weights to uniform
     pub fn reset(&mut self) {
-        for w in &mut self.weights {
-            *w = 1.0 / self.num_operators as f64;
-        }
+        self.weights.fill(1.0 / self.num_operators as f64);
     }
 }
 
